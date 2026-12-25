@@ -28,7 +28,7 @@ export function Sayfa({ dil }: { dil: Dil }) {
             <svg className="ad-logo" viewBox="0 0 1440 416" role="img" aria-label={m.logo}>
               <path className="we" d={WE} />
               {HARFLER.map((h, i) => {
-                const cizim = <HarfCizimi harf={h} durum={ISLER[i].durum} kimlik={`ad-${i}`} sira={i} />
+                const cizim = <HarfCizimi harf={h} durum={ISLER[i].durum} sira={i} />
                 const { adres } = ISLER[i]
                 // Bağlantının okunur hali aşağıdaki listede; buradaki yalnızca fareyle kolaylık.
                 return <g key={i} className="yer">{adres ? <a href={adres} tabIndex={-1} aria-hidden="true">{cizim}</a> : cizim}</g>
@@ -39,7 +39,7 @@ export function Sayfa({ dil }: { dil: Dil }) {
             <ul className="isler">
               {ISLER.map((is, i) => (
                 <li key={is.ad.tr}>
-                  <TekHarf className="is-harf" harf={HARFLER[i]} durum={is.durum} kimlik={`is-${i}`} />
+                  <TekHarf className="is-harf" harf={HARFLER[i]} durum={is.durum} />
                   <div>
                     <h3>{is.adres ? <a href={is.adres}>{is.ad[dil]}</a> : is.ad[dil]}</h3>
                     <p className="durum">{m.durum[is.durum]}</p>
@@ -60,7 +60,7 @@ export function Sayfa({ dil }: { dil: Dil }) {
           <ol>
             {m.adimlar.map(([b, p], i) => (
               <li key={b}>
-                <TekHarf harf={n} durum={(['sirada', 'gelistiriliyor', 'yayinda'] as const)[i]} kimlik={`adim-${i}`} />
+                <TekHarf harf={n} durum={(['sirada', 'gelistiriliyor', 'yayinda'] as const)[i]} />
                 <h3>{b}</h3>
                 <p>{p}</p>
               </li>
@@ -76,7 +76,7 @@ export function Sayfa({ dil }: { dil: Dil }) {
               <a className="posta" href={`mailto:${MAIL}`}>{MAIL}</a>
               <p className="kurucular">{m.kurucular}</p>
             </div>
-            <TekHarf className="buyuk-n" harf={n} durum="sirada" kimlik="buyuk-n" />
+            <TekHarf className="buyuk-n" harf={n} durum="sirada" />
           </div>
         </section>
       </main>

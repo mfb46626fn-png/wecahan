@@ -11,7 +11,7 @@ html { background: var(--zemin); scroll-behavior: smooth; -webkit-text-size-adju
 body { margin: 0; background: var(--zemin); color: var(--isik); font: 400 18px/1.5 'Sofia Sans Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-svg { display: block; }
+svg { display: block; overflow: visible; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
@@ -21,8 +21,8 @@ a:hover { text-decoration-thickness: 2px; }
 .atla:focus { left: 16px; top: 16px; z-index: 9; background: var(--isik); color: var(--zemin); padding: 10px 16px; }
 
 /* Harf */
-.harf .cizgi { fill: none; stroke: currentColor; stroke-width: 4px; vector-effect: non-scaling-stroke; }
-.harf .dolgu { fill: currentColor; transform-box: fill-box; transform-origin: 50% 100%; }
+.harf .cizgi { fill: none; stroke: currentColor; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.harf .dolgu { fill: currentColor; }
 
 /* Bir işin üstüne gelince yalnızca onun harfi yanık kalır. */
 .harf .alan { fill: transparent; }
@@ -47,7 +47,7 @@ h1 span { display: block; }
 .we { fill: currentColor; fill-rule: evenodd; }
 .ad-logo .dolgu { animation: dol 1.1s cubic-bezier(0.3, 0, 0.1, 1) calc(0.25s + var(--sira) * 0.14s) backwards; }
 .we { animation: yaz 0.7s ease-out 1.5s backwards; }
-@keyframes dol { from { transform: scaleY(0); } }
+@keyframes dol { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes yaz { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 
 /* Sütunlar harflerin tam altına oturur: logodaki harf aralıklarının aynısı. */
@@ -100,7 +100,7 @@ h1 span { display: block; }
   .is-harf { display: block; height: 62px; width: 76px; justify-self: start; }
   .isler h3 { font-size: 21px; }
   .isler p { font-size: 17px; }
-  .harf .cizgi { stroke-width: 3px; }
+  .harf .cizgi { stroke-width: 1.5px; }
   .vizyon p + p { justify-self: start; }
   .nasil ol { grid-template-columns: 1fr; gap: 44px; }
   .nasil li { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr; column-gap: 20px; }
