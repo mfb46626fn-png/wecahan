@@ -2,15 +2,12 @@
 
 Next.js, Vercel'de yayınlanır (`main` dalına gönderilen her değişiklik canlıya çıkar).
 
-**Fikir:** CaHan beş harf, her harf bir iş. Yayındaki işin harfi dolu, geliştirilenin yarısı dolu, sıradakinin boştur. Bütün harfler dolunca ad tamamlanır.
+**Fikir:** CaHan, Can ve Hakan'ın adlarından gelir (**Ca**n + **Ha**ka**n**). Sayfa açılırken iki ad yazılır, fazla harfler çıkar, logo kalır.
 
-## Bir iş ilerlediğinde
-`src/data/isler.ts` dosyasında o işin `durum` alanını değiştirin, adını ve adresini yazın. Harf, liste ve yazılar kendiliğinden güncellenir. Ardından `public/onizleme.jpg` paylaşım görselini de yenileyin.
-
-## Diğer dosyalar
+- İş listesi: `src/data/isler.ts`. Yeni iş eklemek ya da durumunu değiştirmek için yalnızca bu dosya yeterli.
 - Türkçe ve İngilizce metinler: `src/data/metin.ts`
-- Renk ve ölçüler: `src/app/globals.css`. Vurgu rengi yok, dolu harf tek vurgudur.
-- Logonun vektör hali: `src/data/logo.ts`
+- Logo ve açılış animasyonu: `src/components/Ad.tsx`, çizimler `src/data/logo.ts`
+- Renk ve ölçüler: `src/app/globals.css`
 - Eski sayfaların yönlendirmeleri: `next.config.ts`
 
 Türkçe `/`, İngilizce `/en`. Çalıştırma: `npm install`, `npm run dev`.

@@ -1,23 +1,19 @@
 /**
- * Adın her harfi bir iştir: C, a, H, a, n (bu sırayla).
- *
- * Bir iş ilerlediğinde yalnızca `durum` alanını değiştirin; harf kendiliğinden dolar.
- *   'sirada'         harf boş
- *   'gelistiriliyor' harfin yarısı dolu
- *   'yayinda'        harf dolu
+ * Sitedeki iş listesi. Yeni bir iş açılınca buraya bir kayıt ekleyin,
+ * geliştirilen iş yayına girince `durum` alanını 'yayinda' yapın.
  */
-export type Durum = 'yayinda' | 'gelistiriliyor' | 'sirada'
+export type Durum = 'yayinda' | 'gelistiriliyor'
 
 export type Is = {
-  ad: { tr: string; en: string }
+  ad: string
   durum: Durum
   metin: { tr: string; en: string }
-  adres?: string
+  adres: string
 }
 
 export const ISLER: Is[] = [
   {
-    ad: { tr: 'We CaHan Auto', en: 'We CaHan Auto' },
+    ad: 'We CaHan Auto',
     durum: 'yayinda',
     metin: {
       tr: 'Üreticilere katalog sitesi ve teklif takip paneli kurar.',
@@ -26,7 +22,7 @@ export const ISLER: Is[] = [
     adres: 'https://auto.wecahan.com',
   },
   {
-    ad: { tr: 'Prificient', en: 'Prificient' },
+    ad: 'Prificient',
     durum: 'gelistiriliyor',
     metin: {
       tr: 'E-ticaret satıcısına iade, kargo ve komisyondan sonra ne kaldığını gösterecek.',
@@ -35,25 +31,12 @@ export const ISLER: Is[] = [
     adres: 'https://prificient.com',
   },
   {
-    ad: { tr: 'Prificient Tools', en: 'Prificient Tools' },
+    ad: 'Prificient Tools',
     durum: 'yayinda',
     metin: {
       tr: 'Satıcılar için ücretsiz kâr, komisyon ve reklam hesaplayıcıları.',
       en: 'Free profit, commission and ad-spend calculators for sellers.',
     },
     adres: 'https://tools.prificient.com',
-  },
-  {
-    ad: { tr: 'Oyunlar', en: 'Games' },
-    durum: 'gelistiriliyor',
-    metin: {
-      tr: 'Roblox ve PC için ilk oyunlarımız hazırlanıyor.',
-      en: 'Our first games for Roblox and PC are in the making.',
-    },
-  },
-  {
-    ad: { tr: 'Sıradaki', en: 'The next one' },
-    durum: 'sirada',
-    metin: { tr: 'Adı henüz yok, harfi hazır.', en: 'No name yet, but it has its letter.' },
   },
 ]

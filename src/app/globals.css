@@ -1,4 +1,4 @@
-/* Renk yok, ışık var: dolu harf yanan ışıktır. Başka vurgu rengi eklemeyin. */
+/* Renk yok: tek vurgu parlak ve soluk beyaz arasındaki fark. Başka vurgu rengi eklemeyin. */
 :root {
   --zemin: #0c0d0e;
   --isik: #f4f5f5;
@@ -16,71 +16,55 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .kap { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: clamp(20px, 3.4vw, 64px); }
-.gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .atla { position: absolute; left: -999px; }
 .atla:focus { left: 16px; top: 16px; z-index: 9; background: var(--isik); color: var(--zemin); padding: 10px 16px; }
 
-/* Harf */
-.harf .cizgi { fill: none; stroke: currentColor; stroke-width: 2px; vector-effect: non-scaling-stroke; }
-.harf .dolgu { fill: currentColor; }
-
-/* Bir işin üstüne gelince yalnızca onun harfi yanık kalır. */
-.harf .alan { fill: transparent; }
-.yer, .we { transition: opacity 0.25s; }
-.ad-logo:has(a:hover) .yer:not(:has(a:hover)),
-.ad:has(li:nth-child(1) a:is(:hover, :focus-visible)) .yer:not(:nth-of-type(1)),
-.ad:has(li:nth-child(2) a:is(:hover, :focus-visible)) .yer:not(:nth-of-type(2)),
-.ad:has(li:nth-child(3) a:is(:hover, :focus-visible)) .yer:not(:nth-of-type(3)),
-.ad:has(li:nth-child(4) a:is(:hover, :focus-visible)) .yer:not(:nth-of-type(4)),
-.ad:has(li:nth-child(5) a:is(:hover, :focus-visible)) .yer:not(:nth-of-type(5)),
-.ad:has(a:is(:hover, :focus-visible)) .we { opacity: 0.22; }
-
 /* Açılış */
-.acilis { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: clamp(20px, 3vw, 44px) clamp(32px, 4vw, 56px); }
+.acilis { overflow-x: clip; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: clamp(20px, 3vw, 44px) clamp(24px, 3vw, 44px); }
 .acilis header { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
 h1 { font-size: clamp(27px, 3.1vw, 52px); font-weight: 500; line-height: 1.14; letter-spacing: -0.015em; max-width: 24em; text-wrap: balance; }
 h1 span { display: block; }
-.acilis header p { color: var(--soluk); font-size: clamp(17px, 1.35vw, 21px); margin-top: 14px; max-width: 34em; }
+.acilis header p { color: var(--soluk); font-size: clamp(17px, 1.35vw, 21px); margin-top: 14px; max-width: 36em; }
 .acilis nav { display: flex; gap: 28px; white-space: nowrap; padding-top: 8px; }
 
-.ad-logo { width: 100%; height: auto; overflow: visible; }
-.we { fill: currentColor; fill-rule: evenodd; }
-.ad-logo .dolgu { animation: dol 1.1s cubic-bezier(0.3, 0, 0.1, 1) calc(0.25s + var(--sira) * 0.14s) backwards; }
-.we { animation: yaz 0.7s ease-out 1.5s backwards; }
-@keyframes dol { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes yaz { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* Logo: "Can Hakan" yazar, fazla harfler çıkar, CaHan kalır. */
+.ad-logo { width: 100%; height: auto; fill: currentColor; }
+.we { fill-rule: evenodd; animation: belir 0.5s ease-out 2.25s backwards; }
+.giden { opacity: 0; animation: cik 0.45s ease-in 1.05s backwards; }
+.kalan { transform-origin: 0 408px; animation: topla 1.1s cubic-bezier(0.6, 0, 0.1, 1) 1.2s backwards; }
+@keyframes cik { from { opacity: 1; } to { opacity: 0; } }
+@keyframes topla { from { transform: translateX(var(--kayma)) scale(var(--oran)); } to { transform: translateX(0) scale(1); } }
+@keyframes belir { from { opacity: 0; } to { opacity: 1; } }
 
-/* Sütunlar harflerin tam altına oturur: logodaki harf aralıklarının aynısı. */
-.isler { display: grid; grid-template-columns: 341fr 271fr 325fr 269fr 234fr; margin-top: clamp(20px, 2.2vw, 36px); }
-.isler li { padding-right: clamp(14px, 2vw, 40px); }
-.is-harf { display: none; }
-.isler h3 { font-size: clamp(18px, 1.5vw, 24px); font-weight: 700; line-height: 1.25; }
-.isler .durum { color: var(--isik); margin: 2px 0 10px; font-size: 16px; }
-.isler p { color: var(--soluk); font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; }
+/* Can, "Ca"nın; Hakan, "Han"ın tam altında başlar: logodaki yerlerin aynısı. */
+.kaynak { display: grid; grid-template-columns: 612fr 828fr; margin-top: clamp(14px, 1.8vw, 30px); font-size: clamp(28px, 4.4vw, 76px); font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.kaynak i { font-style: normal; color: #5d6367; }
 
-/* Vizyon */
-.vizyon { padding-block: clamp(88px, 13vw, 220px); display: grid; gap: clamp(36px, 5vw, 80px); }
-.vizyon p { font-size: clamp(27px, 4vw, 68px); font-weight: 500; line-height: 1.16; letter-spacing: -0.02em; max-width: 21em; text-wrap: pretty; }
-.vizyon p + p { justify-self: end; }
+/* İşler */
+.isler { padding-top: clamp(72px, 10vw, 170px); }
+.isler h2, .vizyon h2, .yazin h2 { font-size: clamp(27px, 3.1vw, 52px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.14; }
+.isler ul { margin-top: clamp(24px, 3vw, 48px); }
+.isler li { display: grid; grid-template-columns: 612fr 828fr; align-items: baseline; padding-block: clamp(22px, 2.6vw, 42px); border-top: 1px solid var(--cizgi); }
+.isler li:last-child { border-bottom: 1px solid var(--cizgi); }
+.isler h3 { font-size: clamp(30px, 4.2vw, 72px); font-weight: 700; line-height: 1.04; letter-spacing: -0.02em; padding-right: 24px; }
+.isler h3 a { text-decoration-color: transparent; }
+.isler h3 a:hover, .isler h3 a:focus-visible { text-decoration-color: currentColor; }
+.isler .gelistiriliyor h3 { color: var(--soluk); }
+.isler li p { font-size: clamp(17px, 1.5vw, 23px); color: var(--soluk); max-width: 30em; }
+.isler li .durum { color: var(--isik); }
 
-/* Bir harf nasıl dolar */
-.nasil { padding-bottom: clamp(88px, 12vw, 200px); }
-.nasil h2 { font-size: clamp(27px, 3.1vw, 52px); font-weight: 500; letter-spacing: -0.015em; line-height: 1.14; }
-.nasil ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 5vw, 96px); margin-top: clamp(36px, 4.4vw, 72px); }
-.nasil svg { width: clamp(96px, 13vw, 210px); height: auto; margin-bottom: 28px; }
-.nasil h3 { font-size: clamp(20px, 1.7vw, 28px); font-weight: 700; line-height: 1.25; }
-.nasil li p { color: var(--soluk); margin-top: 8px; max-width: 32em; }
+/* Vizyon ve misyon */
+.vizyon { padding-block: clamp(88px, 12vw, 200px); display: grid; gap: clamp(48px, 7vw, 120px); }
+.vizyon div { display: grid; grid-template-columns: 612fr 828fr; align-items: baseline; }
+.vizyon p { font-size: clamp(27px, 3.5vw, 60px); font-weight: 500; line-height: 1.18; letter-spacing: -0.02em; max-width: 17em; text-wrap: pretty; }
 
-/* n */
+/* Bize yazın */
 .yazin { background: var(--isik); color: var(--zemin); overflow: hidden; }
-.yazin .kap { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(32px, 6vw, 120px); align-items: end; }
-.yazin-metin { padding-block: clamp(64px, 9vw, 150px); }
-.yazin h2 { font-size: clamp(38px, 5.6vw, 96px); font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
-.yazin p { font-size: clamp(18px, 1.5vw, 23px); margin-top: 24px; max-width: 33em; }
-.posta { display: inline-block; font-size: clamp(27px, 3.4vw, 58px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; margin-top: clamp(32px, 4vw, 60px); text-decoration-thickness: 2px; }
+.yazin .kap { display: grid; grid-template-columns: 612fr 828fr; align-items: center; padding-block: clamp(64px, 8vw, 140px); }
+.posta { display: inline-block; font-size: clamp(27px, 3.3vw, 56px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; margin-top: clamp(20px, 2.4vw, 40px); text-decoration-thickness: 2px; }
 .posta:hover { text-decoration-thickness: 4px; }
-.yazin .kurucular { font-size: 18px; color: #4d5255; margin-top: clamp(32px, 4vw, 60px); }
-.buyuk-n { width: 100%; height: auto; }
+.yazin p { font-size: clamp(18px, 1.4vw, 21px); margin-top: clamp(24px, 2.8vw, 44px); max-width: 26em; }
+.buyuk-we { width: 82%; height: auto; justify-self: end; fill: currentColor; fill-rule: evenodd; }
 
 .alt { border-top: 0; }
 .alt .kap { display: flex; justify-content: space-between; align-items: center; padding-block: 32px; }
@@ -92,23 +76,14 @@ h1 span { display: block; }
 .duz .tarih { color: var(--soluk); }
 
 @media (max-width: 900px) {
-  .acilis { min-height: 0; justify-content: flex-start; gap: clamp(44px, 12vw, 80px); }
+  .acilis { min-height: 0; justify-content: flex-start; gap: clamp(56px, 16vw, 110px); }
   .acilis header { flex-direction: column-reverse; gap: 36px; }
   .acilis nav { align-self: stretch; justify-content: space-between; padding: 0; }
-  .isler { grid-template-columns: 1fr; margin-top: 44px; }
-  .isler li { display: grid; grid-template-columns: 76px 1fr; gap: 20px; padding: 22px 0; border-top: 1px solid var(--cizgi); }
-  .is-harf { display: block; height: 62px; width: 76px; justify-self: start; }
-  .isler h3 { font-size: 21px; }
-  .isler p { font-size: 17px; }
-  .harf .cizgi { stroke-width: 1.5px; }
-  .vizyon p + p { justify-self: start; }
-  .nasil ol { grid-template-columns: 1fr; gap: 44px; }
-  .nasil li { display: grid; grid-template-columns: 76px 1fr; grid-template-rows: auto 1fr; column-gap: 20px; }
-  .nasil svg { width: 76px; grid-row: 1 / 3; margin: 0; }
-  .nasil li p { grid-column: 2; }
-  .yazin .kap { grid-template-columns: 1fr; gap: 0; }
-  .yazin-metin { padding-bottom: 56px; }
-  .buyuk-n { width: 62%; justify-self: end; }
+  .isler li { grid-template-columns: 1fr; gap: 10px; }
+  .vizyon div { grid-template-columns: 1fr; gap: 14px; }
+  .vizyon h2 { font-size: 19px; letter-spacing: 0; color: var(--soluk); }
+  .yazin .kap { grid-template-columns: 1fr; gap: 56px; }
+  .buyuk-we { width: 78%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
