@@ -1,13 +1,6 @@
-import { MetadataRoute } from 'next';
-import { siteConfig } from '@/data/seo/metadata';
+import type { MetadataRoute } from 'next'
+import { SITE } from '@/data/metin'
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-      disallow: ['/api/', '/_next/', '/static/'],
-    },
-    sitemap: `${siteConfig.baseUrl}/sitemap.xml`,
-  };
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: `${SITE}/sitemap.xml` }
 }
