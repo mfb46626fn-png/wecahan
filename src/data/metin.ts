@@ -1,6 +1,8 @@
 export type Dil = 'tr' | 'en'
 export const SITE = 'https://www.wecahan.com'
 export const MAIL = 'info@wecahan.com'
+export const TELEFON = '+905422176903'
+export const TELEFON_GORUNEN = { tr: '0542 217 69 03', en: '+90 542 217 69 03' }
 
 export const METIN = {
   tr: {

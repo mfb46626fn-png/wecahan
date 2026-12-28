@@ -1,6 +1,6 @@
 import { ISLER } from '@/data/isler'
 import { WE } from '@/data/logo'
-import { MAIL, METIN, type Dil } from '@/data/metin'
+import { MAIL, TELEFON, TELEFON_GORUNEN, METIN, type Dil } from '@/data/metin'
 import { Ad, AdKaynagi } from './Ad'
 import { Alt } from './Alt'
 
@@ -57,6 +57,7 @@ export function Sayfa({ dil }: { dil: Dil }) {
             <div>
               <h2>{m.yazin}</h2>
               <a className="posta" href={`mailto:${MAIL}`}>{MAIL}</a>
+              <a className="telefon" href={`tel:${TELEFON}`}>{TELEFON_GORUNEN[dil]}</a>
               <p>{m.kurucular}</p>
             </div>
             <svg className="buyuk-we" viewBox="352 0 222 143" aria-hidden="true"><path d={WE} /></svg>
